@@ -147,7 +147,7 @@ Página de gerenciamento dos serviços oferecidos pelo Instituto, com cadastro, 
 
 relatorios.html
 
-Página de acompanhamento dos indicadores do atendimento, com filtro por período, gráficos em CSS e resumo inteligente.
+Página de acompanhamento dos indicadores do atendimento, com filtro por período, gráficos em CSS e resumo por regras.
 
 pendencias.html
 
@@ -193,7 +193,7 @@ Entre os elementos implementados estão:
 * agenda de hoje;
 * lista de pendências;
 * próximas clientes da data prevista do parto;
-* resumo inteligente.
+* resumo por regras.
 
 O layout foi organizado em colunas para facilitar a visualização das informações em telas maiores.
 
@@ -337,15 +337,13 @@ Relatórios
 
 O seletor de período atualiza os indicadores apresentados na tela.
 
-Resumo inteligente
+Resumo por regras
 
-O componente de Resumo Inteligente está presente no Dashboard, na Ficha da cliente, no Atendimento e nos Relatórios.
+O componente de resumo está presente no Dashboard (cartão "Resumo do dia"), na Ficha da cliente ("Resumo da cliente"), no Atendimento e nos Relatórios.
 
-Ao selecionar a opção correspondente, o sistema apresenta uma simulação de processamento e posteriormente exibe os pontos identificados para atenção. O resultado pode ser copiado para a área de transferência.
+Ele aponta os pontos que precisam de atenção (por exemplo, clientes com pendências e atendimentos sem anotação) usando apenas regras do próprio sistema, calculadas a partir dos dados cadastrados. O resultado pode ser copiado para a área de transferência.
 
-Essa funcionalidade foi implementada como uma interação de interface, servindo como representação da funcionalidade de apoio inteligente prevista no projeto.
-
-Observação: nesta versão, o Resumo Inteligente é uma simulação de interface. Não existe, ainda, uma integração com uma API externa de inteligência artificial.
+Observação: esse resumo não usa inteligência artificial nem envia dados para fora do sistema. A solução de IA do projeto é o assistente Lírio (seção 17).
 
 Modal genérico de ações
 
@@ -412,7 +410,7 @@ O JavaScript concentra as interações da aplicação, como:
 * registro de atendimento e manipulação dos exames;
 * contratos e pendências;
 * filtro de período dos relatórios;
-* interação do resumo inteligente e cópia do resultado;
+* resumo por regras e cópia do resultado;
 * calendário da Agenda, com as visualizações Dia, Semana e Mês;
 * modal genérico de ações;
 * persistência local dos dados.
@@ -478,7 +476,7 @@ As principais evidências incluem:
 9. Navegação entre abas da ficha;
 10. Tela de Atendimento;
 11. Tela de Contratos;
-12. Resumo Inteligente funcionando;
+12. Resumo por regras funcionando;
 13. Agenda na visualização Semana;
 14. Modal de Detalhes do agendamento;
 15. Tela de Serviços;
@@ -494,7 +492,7 @@ As capturas devem ser adicionadas ao Documento Técnico da Versão 2.0 para comp
 
 Versão	Etapa	Alterações
 1.0	TED 01	Definição do problema, levantamento inicial, definição do conjunto de dados e planejamento do projeto.
-2.0	TED 02	Implementação da interface, criação das principais telas, navegação, busca de clientes, abas da ficha, Novo Agendamento, Resumo Inteligente, responsividade e organização visual da aplicação.
+2.0	TED 02	Implementação da interface, criação das principais telas, navegação, busca de clientes, abas da ficha, Novo Agendamento, resumo por regras, responsividade e organização visual da aplicação.
 2.1	TED 02	Consolidação do CSS e do JavaScript em arquivos únicos, Agenda com visualizações Dia/Semana/Mês e detalhes do agendamento, persistência local dos dados, telas de Serviços, Relatórios e Pendências, modal genérico de ações e ações de cadastro, edição e assinatura.
 3.0	Integração	Banco MySQL e API REST (pasta server/), interface conectada à API com reserva em armazenamento local, login com senha protegida e lembretes de agendamento.
 4.0	IA	Assistente Lírio (pasta lirio/): busca nas orientações do Instituto, triagem de sinais de alerta, resumo para a Dra. e avaliação com perguntas de teste.
@@ -525,7 +523,7 @@ TED 02
 * [x]	Busca de clientes
 * [x]	Abas da ficha
 * [x]	Novo Agendamento
-* [x]	Resumo Inteligente
+* [x]	Resumo por regras
 * [x]	Responsividade inicial
 * [x]	Agenda com visualizações Dia, Semana e Mês
 * [x]	Detalhes do agendamento
