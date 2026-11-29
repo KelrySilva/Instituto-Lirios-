@@ -139,6 +139,9 @@ function extrairLinhas(texto) {
 }
 
 function escolherProvedor() {
+  // DESLIGADO POR PADRÃO (LGPD): o histórico de saúde não sai do sistema. O assistente de IA do
+  // projeto é o Lírio, que não lê cadastro nem histórico. Só liga com RESUMO_COM_IA=sim.
+  if ((process.env.RESUMO_COM_IA || '').toLowerCase() !== 'sim') return null;
   const pedido = (process.env.AI_PROVIDER || '').toLowerCase();
   const temGemini = !!process.env.GEMINI_API_KEY;
   const temClaude = !!process.env.ANTHROPIC_API_KEY;
@@ -250,7 +253,7 @@ async function gerarResumo(dados) {
   const provedor = escolherProvedor();
 
   if (!provedor) {
-    return { linhas: resumoBasico(historico), origem: 'basico', aviso: 'Chave da IA não configurada: resumo básico, sem modelo de linguagem.' };
+    return { linhas: resumoBasico(historico), origem: 'basico', aviso: 'Resumo montado por regras, sem enviar dados a nenhum modelo de linguagem.' };
   }
   try {
     const texto = provedor === 'gemini'

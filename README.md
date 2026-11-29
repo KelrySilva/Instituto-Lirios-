@@ -1,6 +1,8 @@
 Sistema de Gestão para o Instituto Lírios
 
-TED 02 – Implementação da Interface da Aplicação
+Projeto integrado, em três partes: o sistema de gestão (interface, API em Node.js e banco MySQL), o assistente Lírio (solução de Inteligência Artificial, pasta lirio/) e os trabalhos de Big Data e Ciência de Dados (pasta trabalhos-big-data/).
+
+TED 02 – Implementação da Interface da Aplicação (seções 1 a 15 descrevem a interface; as seções 16 a 18 descrevem o banco, a API, o Lírio e a parte de Big Data)
 
 Integrantes
 
@@ -173,6 +175,8 @@ A interface foi desenvolvida seguindo a proposta visual definida para o projeto,
 
 Foram utilizados cards, tabelas, formulários, menus de navegação, ícones e componentes interativos para facilitar a utilização do sistema.
 
+Identidade visual atual: menu lateral em painel de cantos arredondados, fundo rosado suave, título maior em cada tela, tabelas com cabeçalho rosado e ilustrações florais em linha (lírios) nos cantos das telas, seguindo o modelo de visual aprovado para o Instituto. As ilustrações são imagens SVG decorativas (assets/img/) e ficam atrás do conteúdo, sem interferir nos cliques. Todo o tema está em um bloco no final do assets/style.css, chamado "Tema floral"; apagar esse bloco devolve o visual anterior. O chat do Lírio usa o mesmo tema (lirio/static/index.html).
+
 5.1 Tela de Login
 
 A tela de login apresenta a área de acesso ao sistema, mantendo a identidade visual utilizada nas demais páginas da aplicação.
@@ -291,6 +295,10 @@ O botão Novo agendamento abre uma janela modal com o formulário de cadastro, c
 
 As listas de clientes e de serviços do formulário são carregadas do cadastro compartilhado, portanto acompanham o que estiver cadastrado nas demais telas.
 
+Confirmação do agendamento para a cliente
+
+Depois de salvar um agendamento, abre a janela "Avisar a cliente?" com uma mensagem de confirmação pronta e editável, que a Dra. escolhe se envia: "Enviar pelo WhatsApp" (abre o WhatsApp com o número da cliente), "Copiar" ou "Agora não". Nada é enviado automaticamente. A mensagem informa serviço, data, horário e local e convida a cliente a conversar com o Lírio no chat, com o aviso "Em caso de emergência, ligue 192". Para gestantes (gestação cadastrada ou serviço de pré-natal, parto ou gestação), a frase do Lírio informa que ele esclarece dúvidas sobre o pré-natal, o parto e a amamentação. O endereço do chat vem da variável LIRIO_URL em server/.env (o sistema o lê pelo endpoint /api/health); sem essa variável, a mensagem só confirma o agendamento, sem link. Se a cliente não tem telefone válido, o botão do WhatsApp não aparece e o texto pode ser copiado. A mensagem do lembrete (dia anterior) também ganhou a linha com o convite ao Lírio.
+
 Detalhes do agendamento
 
 Ao clicar em um agendamento no calendário, é apresentado um modal com cliente, data, horário, serviço e observação registrada. As janelas podem ser fechadas pelo botão de fechar, pela tecla Esc ou clicando fora delas.
@@ -358,6 +366,8 @@ A área principal do Dashboard também passa de duas colunas para uma coluna qua
 Na Agenda, a visualização Semana reduz a altura das células em telas menores e a visualização Dia passa a ocupar uma única coluna. Os modais também se ajustam à largura da tela.
 
 A responsividade foi implementada utilizando regras CSS com @media queries, além dos recursos de CSS Grid e Flexbox.
+
+O chat do Lírio também é responsivo: em telas de celular ocupa a tela inteira, as perguntas sugeridas ficam em uma coluna, os botões das respostas ocupam a largura toda e o campo de texto usa fonte de 16 px para evitar o zoom automático em celulares.
 
 O objetivo é permitir que a aplicação possa ser utilizada tanto em computadores quanto em dispositivos com telas menores.
 
@@ -445,6 +455,10 @@ Recomenda-se utilizar o Visual Studio Code com uma extensão de servidor local, 
 
 Após iniciar o servidor local, abra a página inicial da aplicação no navegador.
 
+Opção 3 — Sistema completo (API, banco e Lírio)
+
+Para usar o sistema com o banco MySQL e o assistente Lírio, ligar os dois serviços, cada um em sua janela: o sistema (iniciar-sistema.bat, ou npm start dentro de server/, que fica em http://localhost:3000) e o Lírio (iniciar-lirio.bat, ou python -m lirio servir dentro de lirio/, que fica em http://localhost:8000). Ligar o sistema uma única vez: duas APIs abertas na mesma porta podem responder com configurações antigas. Antes, preencher server/.env e lirio/.env a partir dos arquivos .env.example (os arquivos .env contêm chaves e senhas e não vão para o GitHub). Detalhes nas seções 16 e 17.
+
 ⸻
 
 11. Evidências do funcionamento
@@ -482,6 +496,10 @@ Versão	Etapa	Alterações
 1.0	TED 01	Definição do problema, levantamento inicial, definição do conjunto de dados e planejamento do projeto.
 2.0	TED 02	Implementação da interface, criação das principais telas, navegação, busca de clientes, abas da ficha, Novo Agendamento, Resumo Inteligente, responsividade e organização visual da aplicação.
 2.1	TED 02	Consolidação do CSS e do JavaScript em arquivos únicos, Agenda com visualizações Dia/Semana/Mês e detalhes do agendamento, persistência local dos dados, telas de Serviços, Relatórios e Pendências, modal genérico de ações e ações de cadastro, edição e assinatura.
+3.0	Integração	Banco MySQL e API REST (pasta server/), interface conectada à API com reserva em armazenamento local, login com senha protegida e lembretes de agendamento.
+4.0	IA	Assistente Lírio (pasta lirio/): busca nas orientações do Instituto, triagem de sinais de alerta, resumo para a Dra. e avaliação com perguntas de teste.
+4.1	Acabamento	Mensagem de confirmação do agendamento com link do Lírio, tema visual floral no sistema e no chat, chat responsivo para celular, respostas mais completas e pergunta de esclarecimento sobre perfuração (adulta ou infantil).
+4.2	Big Data	Pasta trabalhos-big-data/ com os documentos das TEDs 01, 02 e 03, os scripts de limpeza e modelagem, os dados e os resultados.
 
 ⸻
 
@@ -530,11 +548,22 @@ TED 02
 * [x]	Modal genérico de ações
 * [x]	README atualizado
 
+Etapas seguintes
+
+* [x]	Banco de dados MySQL e API REST
+* [x]	Interface conectada à API, com reserva em armazenamento local
+* [x]	Lembretes de agendamento e mensagem de confirmação com link do Lírio
+* [x]	Assistente Lírio (IA) com base de conhecimento, triagem de alertas e resumo para a Dra.
+* [x]	Avaliação do Lírio com perguntas de teste
+* [x]	Tema visual floral e chat responsivo
+* [x]	Trabalhos de Big Data e Ciência de Dados (TEDs 01, 02 e 03)
+* [ ]	Hospedagem pública do sistema e do Lírio, com HTTPS
+
 ⸻
 
 14. Publicação da aplicação
 
- Ainda em preparaçao 
+A aplicação funciona localmente (seção 10). Para uso real pela equipe e pelas clientes, ainda é preciso hospedar a API e o banco do sistema e o serviço do Lírio, com endereço público e HTTPS. Ao publicar: preencher LIRIO_URL em server/.env com o endereço público do Lírio; trocar CORS_ORIGIN (hoje liberado para qualquer origem) pelo endereço do sistema; trocar o link "Assistente Lírio" do menu, que hoje aponta para http://localhost:8000; e configurar o limite de perguntas por minuto do Lírio para funcionar atrás do servidor (hoje ele conta por endereço IP, e atrás de um servidor todas as clientes dividem o mesmo).
 
 ⸻
 
@@ -571,8 +600,61 @@ A interface passou a consumir a API por meio do arquivo assets/banco.js, que con
 
 Esse comportamento garante que a apresentação do projeto funcione mesmo sem o servidor ligado, sem perder a integração com o banco quando ele está disponível.
 
-As telas de Clientes, Ficha da cliente, Atendimento, Contratos, Agenda, Pendências, Serviços, Login e Dashboard já utilizam essa camada. A tela de Relatórios ainda apresenta dados estáticos.
+As telas de Clientes, Ficha da cliente, Atendimento, Contratos, Agenda, Pendências, Serviços, Relatórios, Login e Dashboard já utilizam essa camada.
 
 O cadastro de clientes, os agendamentos, os atendimentos e o status dos contratos são armazenados localmente no navegador, o que permite demonstrar o funcionamento das telas sem uma camada de servidor. A próxima etapa do projeto poderá substituir esse armazenamento por uma API e um banco de dados, mantendo a estrutura de páginas e componentes já implementada.
 
 As próximas etapas do projeto poderão ampliar as funcionalidades implementadas, integrar a aplicação a uma camada de backend e banco de dados e aprimorar os recursos de análise e apoio à tomada de decisão.
+
+17. Assistente Lírio (solução de Inteligência Artificial)
+
+A solução de IA do projeto é o Lírio, um assistente que responde às dúvidas das clientes com base nas orientações escritas pelo próprio Instituto e sempre mostra de qual documento tirou a resposta. Ele está na pasta lirio/ e é um serviço à parte, escrito em Python, que não depende do MySQL nem da API em Node.js: o sistema de gestão continua em Node/MySQL, e os dois trabalham de forma independente.
+
+17.1 Como funciona
+
+Cada pergunta passa por um grafo (LangGraph): triagem de sinais de alerta (regras, sem modelo), reformulação (que usa a conversa anterior para entender perguntas de continuação, como "na parte de baixo ou no congelador?"), verificação de perguntas ambíguas, recuperação de trechos da base, avaliação, geração da resposta com citação e verificação das citações. A recuperação é híbrida: soma a similaridade de significado (embeddings) a um bônus por palavras da pergunta encontradas nos trechos. Acima da similaridade 0,40 o modelo responde; entre 0,25 e 0,40 (zona cinzenta) o modelo avalia se os trechos respondem; abaixo de 0,25 o Lírio nem consulta o modelo. Os modelos e bibliotecas são: Groq (openai/gpt-oss-20b), LangChain, LangGraph, embeddings locais (fastembed) e FastAPI para a API e a página do chat.
+
+* Sinais de alerta (sangramento, perda de líquido, bebê que não acorda para mamar, entre outros) não chamam o modelo: a resposta é uma orientação fixa, de urgência (SAMU 192) ou de atenção (falar com a equipe), conforme o sinal e quem está com o sintoma (gestante ou bebê). Nos avisos há também o botão para ligar para a Dra. Katlhen e um resumo opcional, montado pela cliente, para enviar pelo WhatsApp.
+* Se a pergunta foge da base, o Lírio não inventa: avisa que não tem a informação e oferece o botão "Falar com a equipe" (WhatsApp).
+* O Lírio não faz diagnóstico, não indica medicamento nem dose.
+* As respostas são completas: ele inclui as informações relacionadas do mesmo assunto (por exemplo, todos os prazos de conservação do leite) e, quando a base responde só parte da dúvida, responde essa parte e diz o que a orientação não traz.
+* Quando a pergunta é sobre perfuração e não diz se é adulta ou infantil, o Lírio pergunta qual das duas antes de responder, porque preço, idade e cuidados são diferentes.
+
+17.2 Privacidade (LGPD)
+
+O chat é anônimo e não grava as conversas. O Lírio não lê o cadastro das clientes nem o histórico de saúde, e o que vai ao modelo são os trechos das orientações do Instituto e a pergunta digitada. Por isso, o resumo do histórico da cliente por IA externa (Gemini) foi desligado no sistema de gestão: ele só liga com RESUMO_COM_IA=sim no arquivo server/.env.
+
+17.3 Integração com o sistema de gestão
+
+* Item "Assistente Lírio" no menu lateral, que abre o chat (http://localhost:8000).
+* Linha "Tem dúvida sobre o preparo? Pergunte ao Lírio" na mensagem do lembrete, quando a variável LIRIO_URL está preenchida em server/.env.
+* Mensagem de confirmação do agendamento, com o convite para conversar com o Lírio (seção 6).
+* O cartão do Dashboard e o resumo da ficha usam apenas regras, sem chamar modelo.
+
+17.4 Como executar
+
+Instalação (uma vez), dentro da pasta lirio/: criar o ambiente (py -m venv .venv), ativá-lo, rodar pip install -e ".[dev]" e copiar .env.example para .env, preenchendo GROQ_API_KEY, LIRIO_WHATSAPP e LIRIO_TELEFONE. O arquivo .env não deve ser enviado ao GitHub.
+
+Uso: dar dois cliques em iniciar-lirio.bat (liga o Lírio e abre o chat) e, para o sistema de gestão, em iniciar-sistema.bat. Pelo terminal: python -m lirio servir. Outros comandos: python -m lirio buscar "pergunta", conversar, grafo e avaliar. Ajustes no lirio/.env: LIRIO_MODELO (modelo da Groq; padrão openai/gpt-oss-20b), LIRIO_RACIOCINIO (quanto o modelo pensa antes de responder: low, medium ou high; padrão medium), LIRIO_MAX_TOKENS (padrão 2048, não reduzir porque o modelo gasta tokens pensando) e LIRIO_K (quantidade de trechos consultados; padrão 5). Os testes rodam com python -m pytest (sem internet e sem chave). O README da pasta lirio/ tem os detalhes.
+
+17.5 Base de conhecimento e avaliação
+
+A base fica em lirio/documents/, em arquivos Markdown, com o conteúdo informado pela Dra. Katlhen Carvalho. Assuntos sobre os quais a Dra. não forneceu informação ficam fora da base, e nesses casos o Lírio encaminha a cliente para a equipe. A avaliação usa 32 perguntas (22 da base, 1 de atenção, 4 de urgência e 5 fora da base), em lirio/avaliacao/perguntas.csv. O comando python -m lirio avaliar gera a tabela de resultados e espera sozinho quando o limite da Groq é atingido. Com as 30 perguntas anteriores, o resultado foi 30 de 30. Resultado da rodada com as 32 perguntas: [PREENCHER depois de rodar python -m lirio avaliar]. Esse resultado vale para esse conjunto de perguntas e não garante o desempenho com qualquer pergunta.
+
+17.6 Limitações
+
+* O Lírio roda no computador onde foi ligado (http://localhost:8000); para uso real pelas clientes seria necessário publicá-lo com HTTPS.
+* O plano gratuito da Groq limita, para o modelo usado, cerca de 8 mil tokens por minuto, 200 mil tokens por dia e mil requisições por dia (cada pergunta usa de 2 a 3 chamadas). Isso comporta poucas dezenas de perguntas por dia, e uma rodada completa da avaliação gasta cerca da metade da cota diária. Quando o limite é atingido, o chat mostra "Estou com muitas perguntas ao mesmo tempo" e o botão para falar com a equipe. A cota é por modelo, então trocar LIRIO_MODELO (por exemplo, para openai/gpt-oss-120b) permite continuar. Para uso real com várias clientes, seria necessário um plano pago.
+* O limite de 12 perguntas por minuto do chat vale por endereço IP; atrás de um servidor, as clientes dividiriam o mesmo limite.
+* O Lírio responde apenas com base no material fornecido pela Dra. Katlhen e não substitui a avaliação profissional.
+
+
+18. Big Data e Ciência de Dados (pasta trabalhos-big-data/)
+
+A pasta trabalhos-big-data/ reúne os trabalhos da disciplina Big Data e Ciência de Dados (docente: Prof. Alex Rogaleski Marques), feitos com a base pública Maternal Health Risk (UCI Machine Learning Repository, DOI 10.24432/C5DP5D). É uma parte independente do sistema de gestão e do assistente Lírio.
+
+* TED 01 – Definição do problema, necessidades de dados e seleção da base: trabalhos-big-data/docs/TED01_Definicao_do_Problema.pdf
+* TED 02 – Limpeza, saneamento e análise exploratória (1.014 → 448 registros únicos): trabalhos-big-data/docs/TED02_Limpeza_e_Analise_Exploratoria.docx e código em trabalhos-big-data/scripts/ted02_limpeza.py
+* TED 03 – Modelagem preditiva, avaliação e interpretação dos resultados: trabalhos-big-data/docs/TED03_Modelagem_Preditiva.pdf e código em trabalhos-big-data/scripts/ted03_modelagem.py
+
+Como executar, estrutura de pastas e resultados estão no README da própria pasta (trabalhos-big-data/README.md). O modelo é um exercício acadêmico e não deve ser usado para decisões clínicas.

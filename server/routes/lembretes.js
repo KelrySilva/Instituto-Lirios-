@@ -28,7 +28,8 @@ function montarMensagem({ cliente, servico, inicio }) {
   const primeiroNome = String(cliente).trim().split(' ')[0];
   return 'Olá, ' + primeiroNome + '! Passando para lembrar da sua consulta de ' + servico +
     ' no Instituto Lírios, no dia ' + d + '/' + mes + '/' + ano + ', às ' + hora.slice(0, 5) +
-    '. Pode confirmar sua presença? ' + NOME_PROFISSIONAL + '.';
+    '. Pode confirmar sua presença? ' + NOME_PROFISSIONAL + '.' +
+    (process.env.LIRIO_URL ? ' Tem dúvida sobre o preparo? Pergunte ao Lírio, nosso assistente: ' + process.env.LIRIO_URL : '');
 }
 
 /** Linha do banco -> objeto devolvido à interface (com o link do WhatsApp). */

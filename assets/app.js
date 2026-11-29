@@ -1201,7 +1201,7 @@
           'Editar dados da gestação</button>' +
         '</div>' +
         '<div class="ai-box" style="margin-top:20px;">' +
-          '<div class="ai-box-head">' + iconeIa + ' Resumo inteligente</div>' +
+          '<div class="ai-box-head">' + iconeIa + ' Resumo da gestação</div>' +
           '<ul id="fichaAiOutput" class="ai-list">' +
             resumo.map(function (linha) { return '<li>' + esc(linha) + '</li>'; }).join('') +
           '</ul>' +
@@ -2551,10 +2551,72 @@
         formulario.reset();
         fecharOverlay(modalAgendamento);
         toast('Agendamento de ' + cliente + ' salvo em ' + formatarBR(data) + ' às ' + hora + '.');
+        abrirConfirmacaoDoAgendamento(cadastro, servico, data + ' ' + hora + ':00');
       });
     }
 
     definirModo('mes');
+  }
+
+  /* ---------------- Confirmação do agendamento (WhatsApp + Lírio) ---------------- */
+
+  /** Depois de marcar, oferece a mensagem pronta para a cliente (a Dra. escolhe se envia). */
+  function abrirConfirmacaoDoAgendamento(cadastro, servico, inicio) {
+    var gestante = !!cadastro.gestacao || /pr[eé]-?\s?natal|gesta|parto/i.test(String(servico || ''));
+    var mensagem = Banco.montarMensagemConfirmacao({ cliente: cadastro.nome, servico: servico, inicio: inicio }, gestante);
+    var antigo = document.getElementById('modalConfirmacao');
+    if (antigo) antigo.remove();
+
+    var overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'modalConfirmacao';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML =
+      '<div class="modal">' +
+        '<div class="modal-header"><div><h2>Avisar a cliente?</h2>' +
+        '<p>Mensagem de confirmação para ' + esc(cadastro.nome) + '. Você pode editar antes de enviar.</p></div>' +
+        '<button type="button" class="modal-close" data-fechar aria-label="Fechar">×</button></div>' +
+        '<textarea id="textoConfirmacao" rows="7" style="width:100%; font:inherit; padding:10px; border:1px solid var(--taupe-200,#dcc9ba); border-radius:10px;"></textarea>' +
+        '<p class="muted small" id="avisoConfirmacao" style="margin:8px 0 0;"></p>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-ghost" data-fechar>Agora não</button>' +
+          '<button type="button" class="btn btn-ghost" id="copiarConfirmacao">Copiar</button>' +
+          '<a class="btn btn-primary" id="enviarConfirmacao" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var texto = overlay.querySelector('#textoConfirmacao');
+    var botaoEnviar = overlay.querySelector('#enviarConfirmacao');
+    var aviso = overlay.querySelector('#avisoConfirmacao');
+    texto.value = mensagem;
+
+    function atualizarLink() {
+      var link = Banco.linkWhatsApp(cadastro.telefone, texto.value);
+      if (link) {
+        botaoEnviar.setAttribute('href', link);
+        botaoEnviar.style.display = '';
+        aviso.textContent = '';
+      } else {
+        botaoEnviar.removeAttribute('href');
+        botaoEnviar.style.display = 'none';
+        aviso.textContent = 'A cliente não tem um telefone válido cadastrado. Copie a mensagem e envie por outro canal.';
+      }
+    }
+    atualizarLink();
+    texto.addEventListener('input', atualizarLink);
+
+    overlay.querySelector('#copiarConfirmacao').addEventListener('click', function () {
+      var pronto = function () { toast('Mensagem copiada.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto.value).then(pronto, function () { texto.select(); });
+      } else { texto.select(); }
+    });
+    Array.prototype.forEach.call(overlay.querySelectorAll('[data-fechar]'), function (b) {
+      b.addEventListener('click', function () { fecharOverlay(overlay); overlay.remove(); });
+    });
+    abrirOverlay(overlay);
   }
 
   /* ------------------------------- 15. Login ------------------------------ */

@@ -800,3 +800,82 @@ td.name{ font-weight:600; color:var(--brown-900); }
   .cal-detail{ grid-template-columns:1fr; gap:2px; }
   .cal-detail dd{ margin-bottom:10px; }
 }
+
+/* =====================================================================
+   Tema floral (visual de referência da Dra.)
+   Só aparência: acabamento do menu, título, tabela, fundo e flores nos cantos.
+   Para voltar ao visual anterior, apague este bloco inteiro.
+   ===================================================================== */
+html,body{
+  background:
+    radial-gradient(900px 600px at 85% -10%, #FBEEE8 0%, transparent 60%),
+    linear-gradient(155deg, #FBEDE6 0%, #F7E6DC 45%, #F0D6C8 100%);
+  background-attachment: fixed;
+}
+
+/* flores nos cantos da tela (atrás do conteúdo, não recebem clique) */
+.app{ position:relative; }
+.app::before, .app::after{
+  content:""; position:fixed; pointer-events:none; z-index:0;
+  background-repeat:no-repeat; background-size:contain;
+}
+.app::before{
+  top:0; right:150px; width:min(26vw, 430px); height:min(16vw, 250px);
+  background-image:url("img/flor-topo.svg"); background-position:top right;
+  opacity:.75;
+}
+.app::after{
+  bottom:0; right:0; width:min(26vw, 380px); height:min(20vw, 300px);
+  background-image:url("img/flor-canto.svg"); background-position:bottom right;
+  opacity:.6;
+}
+.main{ position:relative; z-index:1; }
+
+/* menu lateral em painel arredondado */
+.sidebar{
+  z-index:2;
+  width:250px;
+  border-right:1px solid rgba(143,110,79,.14);
+  border-radius:0 46px 46px 0;
+  background:linear-gradient(180deg, #FAEDE5 0%, #F6E3D8 100%);
+  box-shadow:6px 0 30px rgba(120,80,50,.06);
+}
+.sidebar::after{
+  content:""; position:absolute; right:2px; bottom:10px; width:76px; height:130px;
+  background:url("img/flor-menu.svg") no-repeat bottom right / contain;
+  opacity:.8; pointer-events:none;
+}
+.nav-link.active{
+  background:#B88F7C;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(120,80,60,.22);
+}
+.nav-link:hover:not(.active){ background:rgba(184,143,124,.14); }
+
+/* título e cabeçalho da página */
+.page-head h1{ font-size:44px; line-height:1.05; font-weight:600; }
+.page-head .subtitle{ font-size:16px; margin-top:8px; }
+.btn-primary{ background:linear-gradient(160deg, #94705C, #6B4632); border-radius:14px; padding:13px 24px; }
+
+/* busca e filtros */
+.search-input{ border-radius:16px; padding:15px 20px; border-color:rgba(143,110,79,.16); box-shadow:0 2px 10px rgba(120,80,50,.05); }
+.btn-ghost{ border-color:rgba(143,110,79,.16); border-radius:14px; box-shadow:0 2px 10px rgba(120,80,50,.05); }
+
+/* tabela */
+.table-card{ border-radius:24px; border-color:rgba(143,110,79,.14); box-shadow:0 10px 34px rgba(120,80,50,.08); }
+thead th{
+  background:#F4DFD3; color:var(--brown-700);
+  font-size:15.5px; font-weight:500; letter-spacing:0; text-transform:none;
+  padding:20px 22px; border-bottom:none;
+}
+tbody td{ padding:15px 22px; font-size:15.5px; border-bottom:1px solid rgba(143,110,79,.12); }
+td.name{ font-weight:500; }
+tbody tr:hover{ background:#FBF1EA; }
+.badge{ padding:5px 14px; font-size:13.5px; font-weight:500; }
+.badge-ok{ background:#E8EBD9; color:#667A4B; }
+.badge-warn{ background:#F9DCCB; color:#A9582F; }
+
+/* cartões das demais telas */
+.card{ border-color:rgba(143,110,79,.14); box-shadow:0 8px 28px rgba(120,80,50,.07); }
+
+@media (max-width:900px){ .app::before, .app::after{ display:none; } .sidebar{ border-radius:0; } }

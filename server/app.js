@@ -22,7 +22,7 @@ app.use((req, res, next) => {
 app.get('/api/health', async (req, res) => {
   try {
     await verificarConexao();
-    res.json({ ok: true, banco: 'conectado' });
+    res.json({ ok: true, banco: 'conectado', lirio_url: process.env.LIRIO_URL || '' });
   } catch (erro) {
     res.status(503).json({
       ok: false,

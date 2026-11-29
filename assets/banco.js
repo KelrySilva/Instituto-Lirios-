@@ -416,6 +416,7 @@
     servicos: [],
     dashboard: null,
     lembretes: [],
+    lirioUrl: '',          // endereço do chat do Lírio (vem de LIRIO_URL no servidor)
 
     /* ------------------------------- carga -------------------------------- */
 
@@ -554,6 +555,7 @@
       Banco.baseUrl = global.LIRIOS_API || API_PADRAO;
 
       if (typeof global.fetch !== 'function') {
+        Banco.lirioUrl = 'http://localhost:8000';
         Banco.modo = 'local';
         Banco.carregarLocal();
         return Banco.modo;
@@ -562,6 +564,7 @@
       try {
         var saude = await Banco.pedir('/health', { timeout: 2500 });
         if (!saude || !saude.ok) throw new Error('banco indisponível');
+        Banco.lirioUrl = String(saude.lirio_url || '');
 
         // A API exige login. Na tela de login só confirmamos que ela existe;
         // nas demais telas, sem token a pessoa volta para o login.
@@ -577,6 +580,7 @@
         if (erro && erro.status === 401) { Banco.sair(); return 'api'; }
         if (erro && erro.status === 403 && erro.detalhes === 'TROCAR_SENHA') { Banco.irParaTrocaDeSenha(); return 'api'; }
         console.warn('[Banco] API indisponível, usando dados locais:', erro.message);
+        if (!Banco.lirioUrl) Banco.lirioUrl = 'http://localhost:8000';   // modo demonstração
         Banco.erro = erro;
         Banco.modo = 'local';
         Banco.carregarLocal();
@@ -1368,17 +1372,44 @@
       return lembrete;
     },
 
+    /** Linha que convida a cliente a conversar com o Lírio (vazia se não houver endereço). */
+    linhaLirio: function (texto) {
+      return Banco.lirioUrl ? ' ' + texto + ' ' + Banco.lirioUrl : '';
+    },
+
     montarMensagemLembrete: function (ag) {
       var dia = String(ag.inicio).slice(0, 10).split('-');
       return 'Olá, ' + String(ag.cliente).trim().split(' ')[0] + '! Passando para lembrar da sua consulta de ' +
         ag.servico + ' no Instituto Lírios, no dia ' + dia[2] + '/' + dia[1] + '/' + dia[0] + ', às ' +
-        String(ag.inicio).slice(11, 16) + '. Pode confirmar sua presença? Dra. Katlhen Carvalho.';
+        String(ag.inicio).slice(11, 16) + '. Pode confirmar sua presença? Dra. Katlhen Carvalho.' +
+        Banco.linhaLirio('Tem dúvida sobre o preparo? Pergunte ao Lírio, nosso assistente:');
+    },
+
+    /** Mensagem enviada logo depois de marcar o atendimento. Aberta: convida a tirar dúvidas no chat. */
+    montarMensagemConfirmacao: function (ag, gestante) {
+      var dia = String(ag.inicio).slice(0, 10).split('-');
+      var hh = String(ag.inicio).slice(11, 13);
+      var mm = String(ag.inicio).slice(14, 16);
+      var hora = hh + 'h' + (mm && mm !== '00' ? mm : '');
+      var texto = 'Olá, ' + String(ag.cliente).trim().split(' ')[0] + '! Seu agendamento foi confirmado com sucesso! \uD83D\uDC97\n\n' +
+        '\uD83D\uDCC5 Serviço: ' + ag.servico + '\n' +
+        '\uD83D\uDCC6 Data: ' + dia[2] + '/' + dia[1] + '/' + dia[0] + '\n' +
+        '\uD83D\uDD5B Horário: ' + hora + '\n' +
+        '\uD83D\uDCCD Local: Instituto Lírios\n\n';
+      if (Banco.lirioUrl) {
+        texto += '\uD83C\uDF38 Conheça o Lírio, nosso assistente virtual! ' + (gestante
+          ? 'Ele está disponível para ajudar você, esclarecer dúvidas sobre o pré-natal, o parto e a amamentação e fornecer orientações sobre seu atendimento sempre que precisar.'
+          : 'Ele está disponível para ajudar você, esclarecer dúvidas e fornecer orientações sobre seu atendimento sempre que precisar.') + '\n' +
+          'Acesse nosso chat para conversar com ele: ' + Banco.lirioUrl + '\n';
+      }
+      texto += 'Em caso de emergência, ligue 192.\n\nAtenciosamente,\nDra. Katlhen Carvalho | Instituto Lírios';
+      return texto;
     },
 
     linkWhatsApp: function (telefone, mensagem) {
       var d = String(telefone || '').replace(/\D/g, '');
       if (d.length === 10 || d.length === 11) d = '55' + d;
-      return /^55\d{10,11}$/.test(d) ? 'https://wa.me/' + d + '?text=' + encodeURIComponent(mensagem) : null;
+      return /^55\d{10,11}$/.test(d) ? 'https://api.whatsapp.com/send?phone=' + d + '&text=' + encodeURIComponent(mensagem) : null;
     },
 
     /* ------------------------------ dashboard ----------------------------- */
