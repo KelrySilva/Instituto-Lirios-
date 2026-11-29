@@ -17,9 +17,9 @@ Docente: Prof. Alex Rogaleski Marques
 
 | Etapa | Conteúdo | Documento |
 |-------|----------|-----------|
-| TED 01 | Definição do problema, necessidades de dados e seleção da base | `docs/TED01.pdf` |
-| TED 02 | Limpeza, saneamento e análise exploratória (1.014 → 448 registros únicos) | `docs/TED02.pdf` |
-| TED 03 | Modelagem preditiva, avaliação e interpretação dos resultados | `docs/Instituto_Lirios_TED03_Documento_Tecnico_v3.docx` |
+| TED 01 | Definição do problema, necessidades de dados e seleção da base | [`docs/TED01_Definicao_do_Problema.pdf`](docs/TED01_Definicao_do_Problema.pdf) |
+| TED 02 | Limpeza, saneamento e análise exploratória (1.014 → 448 registros únicos) | [`docs/TED02_Limpeza_e_Analise_Exploratoria.docx`](docs/TED02_Limpeza_e_Analise_Exploratoria.docx) · código: [`scripts/ted02_limpeza.py`](scripts/ted02_limpeza.py) |
+| TED 03 | Modelagem preditiva, avaliação e interpretação dos resultados | [`docs/TED03_Modelagem_Preditiva.pdf`](docs/TED03_Modelagem_Preditiva.pdf) · código: [`scripts/ted03_modelagem.py`](scripts/ted03_modelagem.py) |
 
 ## Base de dados
 
@@ -33,18 +33,22 @@ Variáveis: `Age`, `SystolicBP`, `DiastolicBP`, `BS`, `BodyTemp`, `HeartRate` e 
 ## Estrutura do repositório
 
 ```
-projeto/
+trabalhos-big-data/
 ├── README.md
 ├── requirements.txt
-├── docs/                       # documentos técnicos de cada etapa
+├── docs/                                      # documento de cada etapa
+│   ├── TED01_Definicao_do_Problema.pdf
+│   ├── TED02_Limpeza_e_Analise_Exploratoria.docx
+│   └── TED03_Modelagem_Preditiva.pdf
 ├── data/
-│   ├── raw/                    # base original, sem alterações
-│   └── processed/              # base tratada
+│   ├── raw/                                   # base original, sem alterações
+│   └── processed/                             # base tratada
 ├── scripts/
-│   ├── gerar_documento_v3.py   # gera o documento da TED 03 (.docx)
-│   └── ted03_modelagem.py      # limpeza + modelagem + avaliação + figuras
-├── figures/                    # figuras 01 a 14 usadas no documento
-└── results/                    # métricas em CSV e resumo.json
+│   ├── ted02_limpeza.py                       # TED 02: limpeza + análise exploratória
+│   └── ted03_modelagem.py                     # TED 03: modelagem + avaliação + figuras
+├── figures/                                   # figuras 01 a 14 da TED 03
+│   └── ted02/                                 # gráficos da análise exploratória (TED 02)
+└── results/                                   # métricas em CSV e resumo.json
 ```
 
 ## Como executar
@@ -54,10 +58,17 @@ python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python scripts/ted03_modelagem.py
+python scripts/ted02_limpeza.py      # TED 02: limpeza e análise exploratória
+python scripts/ted03_modelagem.py    # TED 03: modelagem e avaliação
 ```
 
-O script:
+Execute os comandos a partir da pasta `trabalhos-big-data`.
+
+**TED 02 (`ted02_limpeza.py`):** carrega a base bruta, inspeciona estrutura, tipos, ausentes e duplicatas, aplica a
+limpeza (1.014 → 448 registros únicos), grava `data/processed/maternal_health_risk_clean.csv` e salva os gráficos da
+análise exploratória em `figures/ted02/`.
+
+**TED 03 (`ted03_modelagem.py`):** o script
 
 1. carrega a base bruta e reaplica exatamente os tratamentos da TED 02;
 2. compara seis modelos (baseline, regressão logística, árvore, Random Forest, Gradient Boosting e SVM);
