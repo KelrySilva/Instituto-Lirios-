@@ -1,0 +1,13 @@
+{
+  "name": "instituto-lirios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instituto Lírios: telas e API (a API fica em server/). Este arquivo existe para a hospedagem reconhecer o projeto Node.",
+  "scripts": {
+    "build": "cd server && npm install",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
