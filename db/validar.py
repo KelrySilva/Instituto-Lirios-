@@ -47,6 +47,7 @@ def traduzir_ddl(sql):
     s = re.sub(r'\bDECIMAL\(\d+,\s*\d+\)', 'NUMERIC', s, flags=re.I)
     s = re.sub(r'\bENUM\([^)]*\)', 'TEXT', s, flags=re.I)
     s = re.sub(r'\b(DATETIME|TIMESTAMP|DATE)\b', 'TEXT', s, flags=re.I)
+    s = re.sub(r'UNIQUE\s+KEY\s+\w+\s*\(', 'UNIQUE (', s, flags=re.I)
     s = s.replace('AUTO_INCREMENT', '')
     return s
 
@@ -120,9 +121,9 @@ tabelas = [r[0] for r in db.execute(
 views = [r[0] for r in db.execute(
     "SELECT name FROM sqlite_master WHERE type='view' ORDER BY name")]
 
-ok(len(tabelas) == 9, '9 tabelas criadas', tabelas)
+ok(len(tabelas) == 11, '11 tabelas criadas', tabelas)
 ok(len(views) == 3, '3 views criadas', views)
-for t in ['usuarios', 'servicos', 'clientes', 'gestacoes', 'atendimentos',
+for t in ['usuarios', 'servicos', 'clientes', 'gestacoes', 'atendimentos', 'documentos', 'lembretes',
           'atendimento_exames', 'contratos', 'agendamentos', 'pendencias']:
     ok(t in tabelas, 'tabela %s existe' % t)
 

@@ -17,7 +17,17 @@
 (function (global) {
   'use strict';
 
-  var API_PADRAO = 'http://localhost:3000/api';
+  // Endereço da API: na nuvem, as telas e a API ficam no mesmo endereço; no computador, a API é a porta 3000.
+  function enderecoDaApi() {
+    var l = global.location;
+    if (l && /^https?:$/.test(l.protocol)) {
+      var local = /^(localhost|127\.0\.0\.1)$/.test(l.hostname);
+      if (!local) return l.origin + '/api';
+      if (l.port === '3000') return '/api';
+    }
+    return 'http://localhost:3000/api';
+  }
+  var API_PADRAO = enderecoDaApi();
 
   var CHAVE = {
     clientes: 'lirios:clientes:v2',
@@ -551,6 +561,13 @@
       }
     },
 
+    /** Troca o link fixo do menu ("Assistente Lírio") pelo endereço configurado em LIRIO_URL. */
+    ajustarLinkLirio: function () {
+      if (!Banco.lirioUrl || !global.document) return;
+      var links = global.document.querySelectorAll('a[href="http://localhost:8000"]');
+      for (var i = 0; i < links.length; i += 1) links[i].setAttribute('href', Banco.lirioUrl);
+    },
+
     carregar: async function () {
       Banco.baseUrl = global.LIRIOS_API || API_PADRAO;
 
@@ -863,6 +880,13 @@
       return Banco.exames
         .filter(function (exame) { return Number(exame.cliente_id) === Number(cliente.id); })
         .sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); });
+    },
+
+    /** Registro completo do atendimento (anotações, exames, estado emocional). */
+    detalharAtendimento: async function (registro) {
+      if (Banco.modo !== 'api') return registro;
+      var bruto = await Banco.pedir('/atendimentos/' + registro.id);
+      return atendimentoDaApi(bruto);
     },
 
     criarAtendimento: async function (dados) {

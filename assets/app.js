@@ -1299,8 +1299,8 @@
               '<span class="time">' + esc(rotuloData(registro.data)) + '</span>' +
               '<span class="who">' + esc(registro.servico || 'Atendimento') + '</span>' +
               '<span class="what muted">' + esc(registro.profissional || '') + '</span>' +
-              '<button type="button" class="icon-btn" data-acao="ver-atendimento" data-id="' +
-              esc(registro.id) + '" aria-label="Ver atendimento">⋮</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-acao="ver-atendimento" data-id="' +
+              esc(registro.id) + '" aria-label="Visualizar atendimento">Visualizar</button>' +
               '</div>';
           }).join('') + '</div>'
         : '<p class="muted" style="margin:0;">Nenhum atendimento registrado para esta cliente.</p>';
@@ -1439,12 +1439,24 @@
       });
     }
 
-    function abrirDetalhesAtendimento(id) {
+    async function abrirDetalhesAtendimento(id) {
       var registro = null;
       Banco.atendimentos.forEach(function (item) {
         if (String(item.id) === String(id)) registro = item;
       });
       if (!registro) return;
+
+      // Com a API, a lista traz só o resumo; as anotações e os exames vêm do registro completo.
+      try {
+        registro = await Banco.detalharAtendimento(registro);
+      } catch (erro) {
+        avisarErro(erro);
+        return;
+      }
+
+      var dataBR = /^\d{4}-\d{2}-\d{2}/.test(String(registro.data || ''))
+        ? formatarBR(String(registro.data).slice(0, 10))
+        : (registro.data || '');
 
       var exames = registro.exames || [];
       var bebe = [];
@@ -1453,20 +1465,20 @@
 
       var html =
         '<dl class="cal-detail">' +
-          '<dt>Data</dt><dd>' + esc(registro.data || '—') + '</dd>' +
+          '<dt>Data</dt><dd>' + esc(dataBR || '—') + '</dd>' +
           '<dt>Serviço</dt><dd>' + esc(registro.servico || '—') + '</dd>' +
-          '<dt>Profissional</dt><dd>' + esc(registro.profissional || '—') + '</dd>' +
+          '<dt>Profissional</dt><dd>' + esc(registro.profissional || 'Dra. Katlhen Carvalho') + '</dd>' +
           '<dt>Bebê</dt><dd>' + esc(bebe.length ? bebe.join(' · ') : '—') + '</dd>' +
           '<dt>Exames</dt><dd>' + esc(exames.length ? exames.join(', ') : 'Nenhum') + '</dd>' +
         '</dl>' +
         '<p class="field-label">Anotações</p>' +
-        '<p>' + esc(registro.anotacoes || 'Sem anotações registradas.') + '</p>' +
+        '<p class="texto-longo">' + esc(registro.anotacoes || 'Sem anotações registradas.') + '</p>' +
         (registro.emocional
-          ? '<p class="field-label" style="margin-top:14px;">Estado emocional</p><p>' + esc(registro.emocional) + '</p>'
+          ? '<p class="field-label" style="margin-top:14px;">Estado emocional</p><p class="texto-longo">' + esc(registro.emocional) + '</p>'
           : '');
 
       modalGenerico({
-        titulo: 'Atendimento de ' + (registro.data || ''),
+        titulo: 'Atendimento de ' + dataBR,
         subtitulo: registro.servico || '',
         html: html,
         acoes: [{ rotulo: 'Fechar' }]
@@ -3010,6 +3022,7 @@
   document.addEventListener('DOMContentLoaded', async function () {
     // 1) tenta a API (MySQL); se não responder, carrega do localStorage.
     await Banco.carregar();
+    Banco.ajustarLinkLirio();
     if (Banco.redirecionando) return; // sem login: já estamos indo para a tela de entrada
 
     if (Banco.modo === 'local' && document.querySelector('.main')) {

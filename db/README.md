@@ -5,7 +5,7 @@ Banco relacional em **MySQL 8** (compatível com MariaDB/XAMPP) que substitui o
 
 ```
 db/
-├── schema.sql      cria o banco, as 9 tabelas, índices e 3 views
+├── schema.sql      cria o banco, as 11 tabelas, índices e 3 views
 ├── seed.sql        carrega os dados iniciais (as 7 clientes, contratos, agenda...)
 ├── consultas.sql   as 14 consultas que as telas usam (documentadas)
 └── validar.py      executa o modelo num espelho SQLite e confere tudo
@@ -103,7 +103,7 @@ Sem servidor MySQL neste ambiente, o modelo foi validado de duas formas:
 python3 db/validar.py     # executa o modelo num espelho SQLite
 ```
 
-- 9 tabelas, 3 views e 16 índices criados;
+- 11 tabelas, 3 views e 16 índices criados;
 - seed carregado (1 usuário, 5 serviços, 7 clientes, 1 gestação, 3 atendimentos,
   2 exames, 5 contratos, 4 agendamentos, 4 pendências);
 - integridade referencial sem órfãos;

@@ -31,7 +31,7 @@ def main():
     sub.add_parser("servir")
     sub.add_parser("grafo")
     av = sub.add_parser("avaliar")
-    av.add_argument("--pausa", type=float, default=20.0, help="segundos entre perguntas (limite da Groq)")
+    av.add_argument("--pausa", type=float, default=8.0, help="segundos entre perguntas (limite da Groq)")
     av.add_argument("--arquivo", default="avaliacao/perguntas.csv")
     args = analisador.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")

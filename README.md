@@ -633,7 +633,7 @@ O chat é anônimo e não grava as conversas. O Lírio não lê o cadastro das c
 
 Instalação (uma vez), dentro da pasta lirio/: criar o ambiente (py -m venv .venv), ativá-lo, rodar pip install -e ".[dev]" e copiar .env.example para .env, preenchendo GROQ_API_KEY, LIRIO_WHATSAPP e LIRIO_TELEFONE. O arquivo .env não deve ser enviado ao GitHub.
 
-Uso: dar dois cliques em iniciar-lirio.bat (liga o Lírio e abre o chat) e, para o sistema de gestão, em iniciar-sistema.bat. Pelo terminal: python -m lirio servir. Outros comandos: python -m lirio buscar "pergunta", conversar, grafo e avaliar. Ajustes no lirio/.env: LIRIO_MODELO (modelo da Groq; padrão openai/gpt-oss-20b), LIRIO_RACIOCINIO (quanto o modelo pensa antes de responder: low, medium ou high; padrão medium), LIRIO_MAX_TOKENS (padrão 2048, não reduzir porque o modelo gasta tokens pensando) e LIRIO_K (quantidade de trechos consultados; padrão 5). Os testes rodam com python -m pytest (sem internet e sem chave). O README da pasta lirio/ tem os detalhes.
+Uso: dar dois cliques em iniciar-lirio.bat (liga o Lírio e abre o chat) e, para o sistema de gestão, em iniciar-sistema.bat. Pelo terminal: python -m lirio servir. Outros comandos: python -m lirio buscar "pergunta", conversar, grafo e avaliar. Ajustes no lirio/.env: LIRIO_MODELO (modelo da Groq; padrão openai/gpt-oss-20b), LIRIO_MAX_TOKENS (padrão 1024, o mínimo recomendado na Apostila 08, porque o modelo gasta tokens pensando antes de responder), LIRIO_K (quantidade de trechos consultados; padrão 4) e LIRIO_RACIOCINIO (opcional: low, medium ou high; vazio usa o padrão do modelo). Os testes rodam com python -m pytest (sem internet e sem chave). O README da pasta lirio/ tem os detalhes.
 
 17.5 Base de conhecimento e avaliação
 

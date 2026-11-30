@@ -879,3 +879,29 @@ tbody tr:hover{ background:#FBF1EA; }
 .card{ border-color:rgba(143,110,79,.14); box-shadow:0 8px 28px rgba(120,80,50,.07); }
 
 @media (max-width:900px){ .app::before, .app::after{ display:none; } .sidebar{ border-radius:0; } }
+
+/* ============================================================
+   Janelas (modais) com conteúdo longo: rolagem interna e quebra de texto
+   ============================================================ */
+.modal {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Janela genérica: título e botões ficam sempre visíveis; só o corpo rola. */
+.modal:has(#modalGenericoCorpo) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(640px, 100%);
+}
+.modal:has(#modalGenericoCorpo) .modal-header { flex-shrink: 0; margin-bottom: 18px; }
+.modal:has(#modalGenericoCorpo) .modal-actions { flex-shrink: 0; margin-top: 18px; }
+#modalGenericoCorpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.texto-longo { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 4px; }

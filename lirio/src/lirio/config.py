@@ -23,12 +23,12 @@ class Config:
     modelo: str = os.getenv("LIRIO_MODELO", "openai/gpt-oss-20b")
     modelo_embeddings: str = os.getenv(
         "LIRIO_EMBEDDINGS", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-    max_tokens: int = int(os.getenv("LIRIO_MAX_TOKENS", "2048"))
-    # Quanto o modelo pensa antes de responder: low, medium ou high (vazio = padrão do modelo).
-    raciocinio: str = os.getenv("LIRIO_RACIOCINIO", "medium").strip().lower()
+    max_tokens: int = int(os.getenv("LIRIO_MAX_TOKENS", "1024"))
+    # Quanto o modelo pensa antes de responder: low, medium ou high. Vazio = padrão do modelo (opcional).
+    raciocinio: str = os.getenv("LIRIO_RACIOCINIO", "").strip().lower()
     tamanho_trecho: int = int(os.getenv("LIRIO_TAMANHO_TRECHO", "500"))
     sobreposicao: int = int(os.getenv("LIRIO_SOBREPOSICAO", "80"))
-    k: int = int(os.getenv("LIRIO_K", "5"))
+    k: int = int(os.getenv("LIRIO_K", "4"))
     limiar: float = float(os.getenv("LIRIO_LIMIAR", "0.40"))
     # Zona cinzenta: entre o mínimo e o limiar, o modelo ainda julga se os trechos respondem.
     # Abaixo do mínimo, nem chama o modelo (pergunta claramente fora da base).

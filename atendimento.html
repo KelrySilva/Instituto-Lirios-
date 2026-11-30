@@ -90,8 +90,8 @@
     <div class="field-group">
       <label class="field-label">Informações do bebê</label>
       <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px;">
-        <div><p class="small muted" style="margin-bottom:4px;">Batimentos cardíacos (bpm)</p><input class="field-input" id="atendBpm" value="145"></div>
-        <div><p class="small muted" style="margin-bottom:4px;">Movimentações</p><input class="field-input" id="atendMov" value="Ativas"></div>
+        <div><p class="small muted" style="margin-bottom:4px;">Batimentos cardíacos (bpm)</p><input class="field-input" id="atendBpm" inputmode="numeric" placeholder="Ex.: 140"></div>
+        <div><p class="small muted" style="margin-bottom:4px;">Movimentações</p><input class="field-input" id="atendMov" placeholder="Ex.: Ativas"></div>
       </div>
     </div>
   </div>
@@ -100,13 +100,12 @@
     <div class="field-group">
       <label class="field-label">Exames solicitados</label>
       <div class="chip-row">
-        <span class="chip">Hemograma completo <button type="button" aria-label="remover exame" data-acao="remover-exame">×</button></span>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" id="btnAdicionarExame" style="margin-top:10px;">+ Adicionar exame</button>
     </div>
     <div class="field-group">
       <label class="field-label">Estado emocional / psicológico da cliente</label>
-      <textarea class="field-textarea" id="atendEmocional" rows="4">Relata ansiedade controlada, tranquila com o acompanhamento.</textarea>
+      <textarea class="field-textarea" id="atendEmocional" rows="4" placeholder="Como a cliente está se sentindo, relatos, acolhimento necessário, etc."></textarea>
     </div>
   </div>
 
