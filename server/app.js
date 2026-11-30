@@ -1,11 +1,15 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const { HttpError } = require('./http');
 const { verificarConexao } = require('./db');
 
 const app = express();
 app.disable('x-powered-by');
+// Atrás do proxy de uma hospedagem (Render, Railway...), TRUST_PROXY=1 faz o limite de tentativas ver o IP real.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 app.use(express.json({ limit: '8mb' }));
 
@@ -33,6 +37,19 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api', require('./routes'));
+
+// Telas do sistema (HTML da raiz do projeto) e a pasta assets, servidas pela própria API:
+// na hospedagem, o sistema inteiro fica em um único endereço. Só esses arquivos são expostos
+// (nada de server/, db/, lirio/ nem arquivos .env).
+const RAIZ_SITE = path.join(__dirname, '..');
+const PAGINAS = new Set(fs.readdirSync(RAIZ_SITE).filter((f) => f.endsWith('.html')));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const nome = req.path === '/' ? 'login.html' : req.path.replace(/^\//, '');
+  if (PAGINAS.has(nome)) return res.sendFile(path.join(RAIZ_SITE, nome));
+  return next();
+});
+app.use('/assets', express.static(path.join(RAIZ_SITE, 'assets'), { maxAge: '1h' }));
 
 // 404
 app.use((req, res) => {

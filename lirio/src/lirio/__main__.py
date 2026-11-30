@@ -48,8 +48,9 @@ def main():
         from lirio.api import criar_app
         app = criar_app(config=config)
         app.state.garantir_grafo()          # prepara a base já na partida, para falhar cedo
-        print(f"\nLírio no ar: http://localhost:{config.porta}\n")
-        uvicorn.run(app, host="127.0.0.1", port=config.porta, log_level="warning")
+        print(f"\nLírio no ar: http://localhost:{config.porta}\n", flush=True)
+        uvicorn.run(app, host=config.host, port=config.porta, log_level="warning",
+                    proxy_headers=config.proxy, forwarded_allow_ips="*" if config.proxy else None)
         return
 
     base = montar_base(config)

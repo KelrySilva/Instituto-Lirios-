@@ -37,7 +37,11 @@ class Config:
     whatsapp: str = re.sub(r"\D", "", os.getenv("LIRIO_WHATSAPP", ""))
     telefone: str = re.sub(r"\D", "", os.getenv("LIRIO_TELEFONE", "")) or re.sub(r"\D", "", os.getenv("LIRIO_WHATSAPP", ""))
     limite_por_minuto: int = int(os.getenv("LIRIO_LIMITE_POR_MINUTO", "12"))
-    porta: int = int(os.getenv("LIRIO_PORTA", "8000"))
+    # Na nuvem: LIRIO_HOST=0.0.0.0 (aceita conexões de fora), a porta vem de PORT (a plataforma define)
+    # e LIRIO_PROXY=sim faz o limite por IP enxergar o IP real da cliente (atrás do proxy da plataforma).
+    porta: int = int(os.getenv("LIRIO_PORTA") or os.getenv("PORT") or "8000")
+    host: str = os.getenv("LIRIO_HOST", "127.0.0.1")
+    proxy: bool = os.getenv("LIRIO_PROXY", "").strip().lower() in ("sim", "1", "true")
 
 
 def criar_modelo(config: Config):

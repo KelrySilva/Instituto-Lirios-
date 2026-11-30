@@ -19,6 +19,15 @@ const config = {
   decimalNumbers: true
 };
 
+// Bancos na nuvem costumam exigir conexão criptografada: DB_SSL=sim liga o SSL.
+// DB_SSL_VERIFICAR=sim confere também o certificado do servidor (use quando o provedor fornecer o CA).
+if (/^(sim|1|true)$/i.test(process.env.DB_SSL || '')) {
+  config.ssl = {
+    minVersion: 'TLSv1.2',
+    rejectUnauthorized: /^(sim|1|true)$/i.test(process.env.DB_SSL_VERIFICAR || '')
+  };
+}
+
 const pool = mysql.createPool(config);
 
 /** Executa um bloco dentro de uma transação (commit no fim, rollback no erro). */

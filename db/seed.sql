@@ -14,11 +14,14 @@ SET NAMES utf8mb4;
 -- ---------------------------------------------------------------------------
 -- Usuário de acesso
 --   e-mail: katlhen@lirios.com.br
---   senha : senha1234      (hash bcrypt abaixo — troque em produção)
+--   senha : NÃO vem definida. O hash abaixo é de um valor aleatório que ninguém
+--           conhece, então ninguém consegue entrar até você criar a senha:
+--               cd server
+--               node definir-senha.js katlhen@lirios.com.br
 -- ---------------------------------------------------------------------------
 INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES
   ('Dra. Katlhen Carvalho', 'katlhen@lirios.com.br',
-   '$2b$10$ZkoeCGyMEUdkyQj7UlNQkuvqKk3Mmu.9V4QDRP.r82p9UZup11kju', 'admin');
+   '$2a$10$GXnEOT5JmmkElYHzqQkZkeXx2bLS75ZR7CsiIrvS942VKnwxzBHR6', 'admin');
 
 
 -- ---------------------------------------------------------------------------
@@ -161,9 +164,3 @@ INSERT INTO pendencias (cliente_id, tipo, descricao, status) VALUES
   ((SELECT id FROM clientes WHERE nome = 'Ana Sousa'),     'exame',       'Exame pendente',                 'aberta'),
   ((SELECT id FROM clientes WHERE nome = 'Carla Lima'),    'confirmacao', 'Confirmar consulta',             'aberta'),
   ((SELECT id FROM clientes WHERE nome = 'Júlia Alves'),   'anotacao',    'Anotação do atendimento',        'aberta');
-
-SELECT COUNT(*) FROM instituto_lirios.usuarios;
-SELECT COUNT(*) FROM instituto_lirios.clientes;
-
-UPDATE usuarios SET email = 'institutolirios1@gmail.com' WHERE email = 'katlhen@lirios.com.br';
-SELECT id, nome, email FROM usuarios;
