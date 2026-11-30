@@ -52,7 +52,7 @@ erDiagram
 | Tabela | Para que serve | Relações |
 |---|---|---|
 | `usuarios` | login e autoria dos atendimentos | 1:N com atendimentos e agendamentos |
-| `servicos` | catálogo (pré-natal, puericultura…) | referenciada por clientes, atendimentos, contratos, agendamentos |
+| `servicos` | catálogo dos 9 serviços da Dra. (pré-natal, parto, amamentação…) | referenciada por clientes, atendimentos, contratos, agendamentos |
 | `clientes` | cadastro das clientes | 1:N com gestações, atendimentos, contratos, agendamentos, pendências |
 | `gestacoes` | cada gestação acompanhada | N:1 com clientes |
 | `atendimentos` | consultas realizadas | N:1 com clientes, serviços e usuários |
@@ -104,7 +104,7 @@ python3 db/validar.py     # executa o modelo num espelho SQLite
 ```
 
 - 11 tabelas, 3 views e 16 índices criados;
-- seed carregado (1 usuário, 5 serviços, 7 clientes, 1 gestação, 3 atendimentos,
+- seed carregado (1 usuário, 9 serviços, 7 clientes, 1 gestação, 3 atendimentos,
   2 exames, 5 contratos, 4 agendamentos, 4 pendências);
 - integridade referencial sem órfãos;
 - 5 violações de integridade rejeitadas corretamente;

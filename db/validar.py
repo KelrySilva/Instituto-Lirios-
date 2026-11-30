@@ -135,7 +135,7 @@ print('\n[2] Dados iniciais')
 db.executescript(seed)
 
 esperado = {
-    'usuarios': 1, 'servicos': 5, 'clientes': 7, 'gestacoes': 1,
+    'usuarios': 1, 'servicos': 9, 'clientes': 7, 'gestacoes': 1,
     'atendimentos': 3, 'atendimento_exames': 2, 'contratos': 5,
     'agendamentos': 4, 'pendencias': 4,
 }
@@ -223,7 +223,7 @@ colunas = [d[0] for d in db.execute("SELECT * FROM vw_resumo_cliente WHERE nome 
 dados = dict(zip(colunas, linha))
 ok(dados['total_atendimentos'] == 3, 'Maria tem 3 atendimentos', dados['total_atendimentos'])
 ok(dados['parto_previsto'] is not None, 'Maria tem parto previsto', dados['parto_previsto'])
-ok(dados['servico_principal'] == 'Pré-natal', 'serviço principal da Maria', dados['servico_principal'])
+ok(dados['servico_principal'] == 'Consulta de pré-natal de baixo risco', 'serviço principal da Maria', dados['servico_principal'])
 
 totais = db.execute("""
     SELECT COUNT(*) AS total,

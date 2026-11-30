@@ -27,11 +27,15 @@
   var DIAS_CURTOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
   var SERVICOS = [
-    'Pré-natal',
-    'Puericultura',
-    'Consultoria de Amamentação',
+    'Consulta de pré-natal de baixo risco',
+    'Acompanhamento no parto',
+    'Consultoria de amamentação',
+    'Taping pós-parto',
+    'Laserterapia',
+    'Aplicação de medicação',
     'Auriculoterapia',
-    'Perfuração Humanizada'
+    'Perfuração auricular adulta',
+    'Perfuração auricular infantil'
   ];
 
   var CORES = ['peach', 'rose', 'clay'];
@@ -404,7 +408,7 @@
 
     // Gestante = tem gestação registrada OU faz acompanhamento de gestação (Pré-natal) como serviço principal.
     function ehGestante(c) {
-      return c.status !== 'Inativa' && (!!c.gestacao || /pr[eé]-?\s?natal|gesta/i.test(String(c.servico || '')));
+      return c.status !== 'Inativa' && (!!c.gestacao || /pr[eé]-?\s?natal|gesta|parto/i.test(String(c.servico || '')));
     }
 
     function gestantes() {

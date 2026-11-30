@@ -143,11 +143,15 @@
 
   function servicosSeed() {
     return [
-      { id: 1, nome: 'Pré-natal', descricao: 'Consultas de acompanhamento da gestação, com orientações e solicitação de exames.', duracao_min: 60, valor: 250, ativo: 1 },
-      { id: 2, nome: 'Puericultura', descricao: 'Acompanhamento do crescimento e desenvolvimento do bebê.', duracao_min: 45, valor: 180, ativo: 1 },
-      { id: 3, nome: 'Consultoria de Amamentação', descricao: 'Apoio na pega, posições e dificuldades durante a amamentação.', duracao_min: 60, valor: 200, ativo: 1 },
-      { id: 4, nome: 'Auriculoterapia', descricao: 'Sessões de auriculoterapia para alívio de desconfortos da gestação.', duracao_min: 50, valor: 120, ativo: 1 },
-      { id: 5, nome: 'Perfuração Humanizada', descricao: 'Perfuração de orelha com técnica humanizada.', duracao_min: 40, valor: 80, ativo: 1 }
+      { id: 1, nome: 'Consulta de pré-natal de baixo risco', descricao: 'Acompanhamento de gestantes de baixo risco: histórico, evolução da gravidez, exames e orientações. Duração de 45 a 60 minutos.', duracao_min: 60, valor: 250, ativo: 1 },
+      { id: 2, nome: 'Taping pós-parto', descricao: 'Bandagens elásticas no pós-parto para conforto abdominal e suporte dos tecidos. Duração de 45 a 60 minutos, mais a retirada.', duracao_min: 60, valor: 450, ativo: 1 },
+      { id: 3, nome: 'Consultoria de amamentação', descricao: 'Atendimento individualizado para iniciar ou melhorar a amamentação, com acompanhamento de até 15 ou 30 dias.', duracao_min: 60, valor: 450, ativo: 1 },
+      { id: 4, nome: 'Auriculoterapia', descricao: 'Estímulo de pontos da orelha como prática complementar para estresse, ansiedade, tensão e sono. Duração de 30 a 45 minutos.', duracao_min: 45, valor: 120, ativo: 1 },
+      { id: 5, nome: 'Perfuração auricular adulta', descricao: 'Perfuração auricular adulta com técnica humanizada e biossegurança. Valor conforme a tabela de perfuração. Duração de 30 a 45 minutos.', duracao_min: 45, valor: 0, ativo: 1 },
+      { id: 6, nome: 'Acompanhamento no parto', descricao: 'Suporte contínuo, físico e emocional durante o trabalho de parto e o nascimento, conforme o plano contratado. Duração conforme o trabalho de parto.', duracao_min: 60, valor: 1500, ativo: 1 },
+      { id: 7, nome: 'Laserterapia', descricao: 'Fotobiomodulação para cicatrização, desconfortos mamilares, dor e recuperação de tecidos. Valor por sessão. Duração de 30 a 60 minutos.', duracao_min: 60, valor: 180, ativo: 1 },
+      { id: 8, nome: 'Aplicação de medicação', descricao: 'Administração de medicamentos por profissional de enfermagem, com prescrição válida quando necessária. A partir de R$ 100,00. Duração de 30 a 45 minutos.', duracao_min: 45, valor: 100, ativo: 1 },
+      { id: 9, nome: 'Perfuração auricular infantil', descricao: 'Perfuração auricular infantil com acolhimento e atenção à segurança da criança. Valor conforme a tabela de perfuração. Duração de 30 a 45 minutos.', duracao_min: 45, valor: 0, ativo: 1 }
     ];
   }
 
@@ -181,9 +185,9 @@
 
   function atendimentosSeed() {
     var base = [
-      { dias: -17, servico: 'Pré-natal', exames: ['Hemograma completo'], anotacoes: 'Consulta de rotina. Gestação evoluindo sem intercorrências.' },
-      { dias: -31, servico: 'Consultoria de Amamentação', exames: [], anotacoes: 'Orientações sobre pega e posicionamento.' },
-      { dias: -45, servico: 'Pré-natal', exames: ['Ultrassom obstétrico'], anotacoes: 'Avaliação inicial do pré-natal.' }
+      { dias: -17, servico: 'Consulta de pré-natal de baixo risco', exames: ['Hemograma completo'], anotacoes: 'Consulta de rotina. Gestação evoluindo sem intercorrências.' },
+      { dias: -31, servico: 'Consultoria de amamentação', exames: [], anotacoes: 'Orientações sobre pega e posicionamento.' },
+      { dias: -45, servico: 'Consulta de pré-natal de baixo risco', exames: ['Ultrassom obstétrico'], anotacoes: 'Avaliação inicial do pré-natal.' }
     ];
 
     return base.map(function (item, indice) {
@@ -205,11 +209,11 @@
 
   function contratosSeed() {
     var base = [
-      ['Maria Silva', 1, 'Pré-natal', 'Assinado', 250],
-      ['Ana Sousa', 2, 'Puericultura', 'Pendente', 180],
-      ['Carla Lima', 3, 'Consultoria de Amamentação', 'Assinado', 200],
+      ['Maria Silva', 1, 'Consulta de pré-natal de baixo risco', 'Assinado', 250],
+      ['Ana Sousa', 2, 'Taping pós-parto', 'Pendente', 450],
+      ['Carla Lima', 3, 'Consultoria de amamentação', 'Assinado', 450],
       ['Júlia Alves', 4, 'Auriculoterapia', 'Pendente', 120],
-      ['Fernanda Rocha', 1, 'Pré-natal', 'Assinado', 250]
+      ['Fernanda Rocha', 1, 'Consulta de pré-natal de baixo risco', 'Assinado', 250]
     ];
 
     return base.map(function (linha, indice) {
@@ -228,12 +232,12 @@
 
   function agendaSeed() {
     var base = [
-      { dias: 0, hora: '09:30', cliente: 'Maria Silva', servico: 'Pré-natal', duracao: 60 },
-      { dias: 1, hora: '08:30', cliente: 'Fernanda Rocha', servico: 'Perfuração Humanizada', duracao: 40 },
-      { dias: 1, hora: '10:00', cliente: 'Ana Sousa', servico: 'Puericultura', duracao: 45 },
-      { dias: 4, hora: '10:30', cliente: 'Ana Sousa', servico: 'Puericultura', duracao: 45 },
-      { dias: 9, hora: '14:00', cliente: 'Carla Lima', servico: 'Consultoria de Amamentação', duracao: 60 },
-      { dias: 16, hora: '16:00', cliente: 'Júlia Alves', servico: 'Auriculoterapia', duracao: 50 }
+      { dias: 0, hora: '09:30', cliente: 'Maria Silva', servico: 'Consulta de pré-natal de baixo risco', duracao: 60 },
+      { dias: 1, hora: '08:30', cliente: 'Fernanda Rocha', servico: 'Perfuração auricular adulta', duracao: 45 },
+      { dias: 1, hora: '10:00', cliente: 'Ana Sousa', servico: 'Taping pós-parto', duracao: 60 },
+      { dias: 4, hora: '10:30', cliente: 'Ana Sousa', servico: 'Taping pós-parto', duracao: 60 },
+      { dias: 9, hora: '14:00', cliente: 'Carla Lima', servico: 'Consultoria de amamentação', duracao: 60 },
+      { dias: 16, hora: '16:00', cliente: 'Júlia Alves', servico: 'Auriculoterapia', duracao: 45 }
     ];
 
     return base.map(function (item, indice) {
