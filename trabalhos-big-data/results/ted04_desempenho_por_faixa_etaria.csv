@@ -1,0 +1,4 @@
+faixa_etaria,n_teste,n_high_risk,acuracia,revocacao_high
+12 a 19,34,6,0.706,0.667
+20 a 34,60,11,0.683,0.818
+35 ou mais,41,17,0.732,0.824
